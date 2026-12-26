@@ -4,6 +4,8 @@
 
 O parâmetro **`?gibi=`** abre um CBR ou CBZ nas duas edições do leitor. Sem o parâmetro, a demonstração mostra as 18 páginas de *Cabelo contra a IA de Aluguel*. Os arquivos compilados ficam em `dist/`.
 
+<img width="1336" height="1030" alt="image" src="https://github.com/user-attachments/assets/f3f2cab6-58b3-4146-b241-486c1d7d11eb" />
+
 ## Teste imediato
 
 Extraia o ZIP e entre na pasta que contém `servidor.py`. Use Python 3.9 ou mais recente. O programa usa apenas a biblioteca padrão.
