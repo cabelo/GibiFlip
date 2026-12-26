@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111217">
+<meta name="application-name" content="GibiFlip">
+<meta name="author" content="Alessandro de Oliveira Faria (A.K.A. Cabelo)">
+<meta name="description" content="Cabelo contra a IA de Aluguel. Na nuvem, a IA é deles. A conta é sua. Leia a história no GibiFlip ou abra seus próprios gibis CBR e CBZ.">
+<title>Cabelo contra a IA de Aluguel · GibiFlip WASM</title>
+<link id="demoAsset" href="@@image@@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect fill='%23101116' width='44' height='44' rx='10'/%3E%3Cpath fill='%23ffce33' d='M14 6h24l-3 7H22l-2 6h11l-3 7H17l-4 12H4z'/%3E%3C/svg%3E">
+<style>@@css@@</style>
+</head>
+<body>
+<svg style="position:absolute;height:0;width:0" aria-hidden="true"><defs>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V5a2 2 0 0 1 2-2h4l2.8 3H19a2 2 0 0 1 2 2v2"/><path d="M2.5 18.5 5 11.8A2 2 0 0 1 7 10.5h14.25a1 1 0 0 1 1 1.35l-2.6 7A2 2 0 0 1 17.7 20H4.1a1.45 1.45 0 0 1-1.6-1.5Z"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M5.25 4.5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2V21L12 16.8 5.25 21z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.25"/><path d="m9.6 3 .45-1h3.9l.45 1 .37 1.51 1.64.95 1.62-.51 1.1.08 1.95 3.38-.53.96-1.16 1.14v2.68l1.16 1.14.53.96-1.95 3.38-1.1.08-1.62-.51-1.64.95-.37 1.51-.45 1h-3.9l-.45-1-.37-1.51-1.64-.95-1.62.51-1.1-.08-1.95-3.38.53-.96 1.16-1.14v-2.68L3.45 9.37l-.53-.96 1.95-3.38 1.1-.08 1.62.51 1.64-.95z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.25"/></symbol>
+<symbol id="i-brand" viewBox="0 0 35 26"><path d="M1 2h33l-2.5 5H9zm5 9h24l-2.5 5H14zm5 9h15l-2.5 5h-5z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/><rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/></symbol>
+<symbol id="i-single" viewBox="0 0 24 24"><rect x="5.25" y="3" width="13.5" height="18" rx="1.7"/></symbol>
+<symbol id="i-spread" viewBox="0 0 24 24"><path d="M12 6.1c-3-1.95-6-2.25-10-1.6v14.3c4-.64 7-.3 10 1.55 3-1.85 6-2.19 10-1.55V4.5c-4-.65-7-.35-10 1.6zM12 6.1v14.25"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 9h5a1 1 0 0 0 1-1V3m6 0v5a1 1 0 0 0 1 1h5m0 6h-5a1 1 0 0 0-1 1v5m-6 0v-5a1 1 0 0 0-1-1H3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.2"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15.3h8"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></symbol>
+<symbol id="i-url" viewBox="0 0 24 24"><path d="m10 14 4-4M8 10l-3 3a4.24 4.24 0 0 0 6 6l3-3M16 14l3-3a4.24 4.24 0 0 0-6-6l-3 3"/></symbol>
+</defs></svg>
+<div id="app" class="demo">
+<header class="bar">
+ <div class="row identity">
+  <button id="brand" class="logo" aria-label="Sobre o GibiFlip" title="Sobre o GibiFlip" aria-haspopup="dialog" aria-controls="about"><svg aria-hidden="true"><use href="#i-brand"/></svg>Gibi<span>Flip</span></button>
+  <span id="engineTag">WASM</span>
+  <div class="sep"></div>
+  <div class="row edition"><h1 id="name">Cabelo contra a IA de Aluguel</h1><span id="format">Demo</span></div>
+ </div>
+ <div class="row actions">
+  <button id="bookmark" class="icon" title="Marcar página (M)" aria-label="Marcar página" aria-pressed="false"><svg><use href="#i-mark"/></svg></button>
+  <button id="settingsBtn" class="icon" title="Configurações" aria-label="Configurações" aria-haspopup="dialog"><svg><use href="#i-settings"/></svg></button>
+  <span class="sep"></span>
+  <button id="open" class="primary" title="Abrir arquivo CBR ou CBZ (O)" aria-label="Abrir gibi CBR ou CBZ"><svg><use href="#i-open"/></svg><span>Abrir gibi</span></button>
+  <input type="file" id="file" accept=".cbz,.cbr,.zip,.rar,application/vnd.comicbook+zip,application/vnd.comicbook-rar,application/zip,application/vnd.rar,application/x-rar-compressed" hidden>
+ </div>
+</header>
+<main id="stage" aria-label="Leitor de quadrinhos">
+ <div id="table"><div id="book">
+  <div id="sheets" aria-hidden="true"></div><canvas id="paper" role="img" aria-label="Gibi aberto"></canvas><canvas id="gpu" width="2" height="2" aria-hidden="true"></canvas><canvas id="curl" aria-hidden="true"></canvas>
+ </div></div>
+ <button class="turn" id="previous" aria-label="Página anterior" disabled><svg><use href="#i-prev"/></svg></button>
+ <button class="turn" id="next" aria-label="Próxima página"><svg><use href="#i-next"/></svg></button>
+ <div id="missing" hidden>
+   <svg aria-hidden="true"><use href="#i-spread"/></svg>
+   <h2>Cabelo contra a IA de Aluguel</h2>
+   <p>Não foi possível carregar a demonstração. Selecione o arquivo <b>Cabelo.webp</b> ou abra outro gibi.</p>
+   <div class="row"><button id="retry" class="primary">Localizar a HQ</button><input id="atlasFile" type="file" accept=".webp,image/webp" hidden><button id="pick">Abrir CBR ou CBZ</button></div>
+ </div>
+ <div id="issue" hidden>
+   <svg aria-hidden="true"><use href="#i-url"/></svg>
+   <h2 id="sourceHeading"></h2>
+   <p id="sourceText" role="alert"></p>
+   <div class="row"><button id="retrySource" class="primary">Tentar de novo</button><button id="selectSource">Selecionar arquivo</button><button id="editSource">Editar endereço</button></div>
+   <button id="demoSource">Ler o gibi do Cabelo</button>
+ </div>
+ <div id="busy" role="status" hidden><div class="loader"></div><span id="loading">Abrindo gibi…</span><button id="cancel" class="icon" aria-label="Cancelar"><svg><use href="#i-close"/></svg></button></div>
+ <div id="notice" role="status" hidden></div>
+</main>
+<footer class="bar">
+ <div class="row modes">
+  <button id="thumbBtn" title="Miniaturas e marcadores (T)" aria-label="Miniaturas e marcadores" aria-haspopup="dialog"><svg><use href="#i-grid"/></svg><span>Miniaturas</span></button>
+  <span class="sep"></span>
+  <div class="row view" role="group" aria-label="Modo de leitura">
+   <button id="single" class="icon" title="Página única (1)" aria-label="Página única" aria-pressed="false"><svg><use href="#i-single"/></svg></button>
+   <button id="double" class="icon" title="Página dupla (2)" aria-label="Página dupla" aria-pressed="true"><svg><use href="#i-spread"/></svg></button>
+  </div>
+ </div>
+ <div class="row progress">
+  <div class="track"><input type="range" id="slider" min="1" max="18" value="2" step="1" aria-label="Ir à página"><output id="peek" hidden>1</output></div>
+  <button id="counter" title="Ir à página (G)" aria-label="Ir à página"><strong id="folio">1–2</strong><span class="slash">/</span><span id="count">18</span></button>
+ </div>
+ <div class="row scale">
+  <div class="row zoom-group" role="group" aria-label="Zoom">
+   <button id="minus" class="icon" title="Diminuir zoom (-)" aria-label="Diminuir zoom"><svg><use href="#i-minus"/></svg></button>
+   <button id="zoom" title="Restaurar zoom (0)" aria-label="Restaurar zoom">100%</button>
+   <button id="plus" class="icon" title="Aumentar zoom (+)" aria-label="Aumentar zoom"><svg><use href="#i-plus"/></svg></button>
+  </div><span class="sep"></span>
+  <button id="full" class="icon" title="Tela cheia (F)" aria-label="Tela cheia"><svg><use href="#i-expand"/></svg></button>
+ </div>
+</footer>
+</div>
+<div id="drop" hidden><div><svg><use href="#i-open"/></svg><strong>Solte o gibi aqui</strong><span>CBR, CBZ, RAR ou ZIP</span></div></div>
+<dialog id="settings" aria-labelledby="setTitle">
+ <div class="head"><h2 id="setTitle">Configurações</h2><button class="icon close" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
+ <section>
+  <h3>Fundo da leitura</h3>
+  <div class="themes row"><button data-theme="night"><i></i>Escuro</button><button data-theme="black"><i></i>Preto</button><button data-theme="light"><i></i>Claro</button></div>
+  <label class="switch">Animar a virada da folha<input type="checkbox" id="animation" role="switch" checked></label>
+  <label class="switch">Ler da direita para a esquerda<input type="checkbox" id="rtl" role="switch"></label>
+  <label class="switch">Mostrar capa separada<input type="checkbox" id="cover" role="switch"></label>
+ </section>
+ <section class="links">
+  <button id="addressBtn" aria-haspopup="dialog"><svg><use href="#i-url"/></svg>Abrir por endereço</button>
+  <button id="helpBtn"><svg><use href="#i-key"/></svg>Gestos e atalhos</button>
+  <button id="sample"><svg><use href="#i-spread"/></svg>Ler o gibi do Cabelo</button>
+  <a id="save" href="./GibiFlip-WASM.html" download="GibiFlip-WASM.html"><svg><use href="#i-save"/></svg>Baixar leitor e HQ offline</a>
+  <button id="aboutBtn" aria-haspopup="dialog" aria-controls="about"><svg aria-hidden="true"><use href="#i-info"/></svg>Sobre o GibiFlip</button>
+ </section>
+ <p>O leitor abre os arquivos localmente. O navegador guarda o progresso e os marcadores.</p>
+</dialog>
+@@address@@
+<dialog id="about" aria-label="Sobre o GibiFlip" aria-describedby="aboutVersion aboutAuthor">
+ <button class="icon close" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+ <div class="about-brand">
+  <h2 class="logo"><svg aria-hidden="true"><use href="#i-brand"/></svg>Gibi<span>Flip</span></h2>
+  <p id="aboutVersion">Versão 1.0.0</p>
+  <p id="renderer" role="status">Iniciando o leitor…</p>
+  <p id="engineNote" hidden></p>
+ </div>
+ <p id="aboutAuthor"><span>Autor</span>Alessandro de Oliveira Faria <strong>(A.K.A. Cabelo)</strong></p>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="head"><h2 id="helpTitle">Gestos e atalhos</h2><button class="icon close" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
+ <p>Arraste o arquivo CBR ou CBZ para a tela ou use <b>Abrir gibi</b>. Para continuar a leitura, abra novamente o mesmo arquivo.</p>
+ <p>Toque nas bordas ou arraste a folha para virar. Toque no centro para ocultar os controles. Use dois dedos, duplo toque no centro ou a roda do mouse para ampliar e arraste a imagem para explorar.</p>
+ <dl>
+  <div><dt>Virar páginas</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+  <div><dt>Primeira e última página</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div>
+  <div><dt>Abrir gibi</dt><dd><kbd>O</kbd></dd></div>
+  <div><dt>Página única ou dupla</dt><dd><kbd>1</kbd> <kbd>2</kbd></dd></div>
+  <div><dt>Ir à página</dt><dd><kbd>G</kbd></dd></div>
+  <div><dt>Miniaturas</dt><dd><kbd>T</kbd></dd></div>
+  <div><dt>Marcar página</dt><dd><kbd>M</kbd></dd></div>
+  <div><dt>Zoom e ajuste</dt><dd><kbd>−</kbd> <kbd>+</kbd> <kbd>0</kbd></dd></div>
+  <div><dt>Tela cheia</dt><dd><kbd>F</kbd></dd></div>
+  <div><dt>Sair do modo de foco</dt><dd><kbd>Esc</kbd></dd></div>
+ </dl>
+</dialog>
+<dialog id="thumbnails" aria-labelledby="thumbTitle">
+ <div class="head"><h2 id="thumbTitle">Miniaturas</h2><button class="icon close" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
+ <div class="tabs row"><button id="allPages" aria-pressed="true">Todas</button><button id="marksTab" aria-pressed="false">Marcadas</button></div>
+ <div id="previews"></div>
+</dialog>
+<dialog id="jump" aria-labelledby="jumpTitle">
+ <div class="head"><h2 id="jumpTitle">Ir à página</h2><button class="icon close" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
+ <form id="jumpForm"><label for="number" id="jumpLabel">Número da página</label><div class="row"><input type="number" inputmode="numeric" id="number" min="1" required><button class="primary" type="submit">Ir</button></div></form>
+</dialog>
+<noscript>Ative o JavaScript para ler seus gibis.</noscript>
+
+<script type="text/plain" id="worker-source">@@worker@@</script>
+@@native@@
+<script>@@js@@</script>
+<template id="licenses">@@license@@</template>
+</body></html>

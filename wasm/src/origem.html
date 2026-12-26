@@ -1,0 +1,11 @@
+<dialog id="address" aria-labelledby="addressTitle">
+ <div class="head"><h2 id="addressTitle">Abrir por endereço</h2><button class="icon close" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <form id="addressForm" autocomplete="off">
+  <label for="addressValue">Caminho ou URL do CBR ou CBZ</label>
+  <input type="text" id="addressValue" aria-describedby="addressTip" required inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://exemplo.com/gibis/edicao.cbz">
+  <p id="addressTip"></p>
+  <div class="row"><button type="button" id="copyAddress">Copiar link do leitor</button><button type="submit" class="primary">Abrir</button></div>
+  <input readonly id="generated" aria-label="Link do leitor" hidden>
+  <p id="addressMsg" role="status"></p>
+ </form>
+</dialog>
