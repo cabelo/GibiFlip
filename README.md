@@ -4,6 +4,9 @@
 
 O parâmetro **`?gibi=`** abre um CBR ou CBZ nas duas edições do leitor. Sem o parâmetro, a demonstração mostra as 18 páginas de *Cabelo contra a IA de Aluguel*. Os arquivos compilados ficam em `dist/`.
 
+<img width="1533" height="941" alt="image" src="https://github.com/user-attachments/assets/121b31d2-09f9-41ce-aae0-0eeb6d674610" />
+
+
 <img width="1336" height="1030" alt="image" src="https://github.com/user-attachments/assets/f3f2cab6-58b3-4146-b241-486c1d7d11eb" />
 
 ## Teste imediato
