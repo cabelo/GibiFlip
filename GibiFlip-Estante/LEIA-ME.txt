@@ -1,0 +1,88 @@
+GibiFlip | Minha estante
+========================
+
+Descompacte o pacote e abra o terminal na pasta que contém estante.py.
+Deixe flip.html ao lado do script para usar a leitura integrada.
+A coleção de gibis pode ficar em outro diretório. O script precisa de
+permissão de escrita na pasta principal da coleção.
+
+Instalação
+----------
+Use Python 3.9 ou mais recente, Pillow e a biblioteca nativa libarchive.
+Em openSUSE com Python 3.11, por exemplo, execute uma vez
+
+  sudo zypper install python311 python311-pip libarchive13
+  python3.11 -m venv .venv
+  .venv/bin/python -m pip install Pillow
+
+Se o Python padrão já for 3.9 ou superior, você pode usar python3 no lugar
+de python3.11. Se já tiver Pillow e libarchive no sistema, use diretamente
+python3 nos comandos abaixo. A libarchive é necessária para arquivos RAR,
+inclusive os que usam a extensão CBR.
+
+Usar a estante
+--------------
+Troque /dados/Gibis pela pasta real, mantendo as aspas.
+
+1. Gerar a estante para um servidor web
+
+  .venv/bin/python estante.py "/dados/Gibis"
+
+As capas e os títulos usam links como flip.html?gibi=Aventuras/Edicao01.cbz.
+O caminho é relativo à pasta da estante, inclusive se o site estiver em
+uma subpasta. Espaços, acentos e outros caracteres especiais são codificados
+para sobreviver à leitura do parâmetro e à abertura do arquivo pelo navegador.
+O botão de download mantém o link direto para o original.
+
+Mantenha flip.html ao lado de estante.html no servidor. Ao gerar a página
+estática, o script copia o leitor do pacote se a coleção ainda não tiver
+flip.html. Ele preserva um leitor personalizado que já esteja nesse local.
+Inclua a pasta .gibiestante e confira se o servidor tem acesso de leitura
+aos arquivos. Ao abrir diretamente por file://, o navegador pode exigir
+a seleção manual do gibi. Para leitura automática, use HTTP ou HTTPS.
+
+2. Ler no navegador com o GibiFlip
+
+  .venv/bin/python estante.py "/dados/Gibis" --servir --abrir
+
+Mantenha o terminal aberto. Acesse http://127.0.0.1:8080/ no mesmo computador.
+O servidor disponibiliza o leitor em /flip.html. Clique na capa para ler. O ícone da seta para baixo dá acesso direto ao
+arquivo. Use Voltar no navegador para retornar à estante. Ctrl+C encerra
+o servidor. Se a porta estiver ocupada, acrescente --porta 8090.
+Para escolher outro leitor compatível com ?gibi=, use --leitor "/caminho/leitor.html".
+O modo servidor se limita ao computador local e aos itens catalogados.
+
+Atualizar e personalizar
+------------------------
+Execute o comando novamente depois de adicionar, excluir ou mover gibis.
+Se estiver servindo, encerre o servidor com Ctrl+C antes de executar de novo.
+Para personalizar o título, acrescente --titulo "Gibis do Cabelo".
+Para recriar todas as capas, acrescente --refazer.
+Para ver as opções de uso, execute .venv/bin/python estante.py --help
+
+O arquivo estante.html é atualizado na raiz do acervo. A subpasta oculta
+.gibiestante guarda as miniaturas JPEG e precisa acompanhar a página.
+O cache usa caminho, tamanho e data de modificação para reconhecer mudanças.
+Capas antigas podem permanecer no cache depois que um gibi for removido.
+Para limpar o cache, com o servidor parado, remova apenas a pasta
+.gibiestante gerada pelo script e execute o comando novamente.
+
+O filtro por pasta inclui as subpastas. A pesquisa ignora maiúsculas e acentos.
+Use / para focar a busca. Os corações marcam favoritos no armazenamento local
+do navegador, quando disponível. Os favoritos podem variar entre portas,
+perfis e o modo de abertura do arquivo.
+
+Capas e limites
+---------------
+O script percorre pastas e subpastas sem seguir links simbólicos. Verifica
+a assinatura ZIP ou RAR dos arquivos .cbz, .cbr e .rar, inclusive em maiúsculas.
+Seleciona a primeira imagem por ordem natural do caminho interno, de modo
+que 2.jpg precede 10.jpg. Ignora arquivos ocultos e pastas __MACOSX.
+A decodificação depende dos formatos aceitos pelo Pillow instalado.
+O script não altera os arquivos dos gibis.
+
+Se o arquivo tiver senha, estiver danificado, usar uma variante RAR não
+suportada ou contiver uma capa maior que 64 MiB descompactados ou 60 MP,
+a extração pode falhar. O título e o link continuam disponíveis e o motivo
+aparece no terminal. O GibiFlip tem limites próprios, incluindo 1 GiB por
+transferência via URL. O link direto continua disponível para arquivos maiores.
